@@ -1,0 +1,42 @@
+(function () {
+  function tryGet(win, prop) { try { return win && win[prop]; } catch { return null; } }
+  function find() {
+    const candidates = [window, tryGet(window, "opener")].filter(Boolean);
+    for (const w0 of candidates) {
+      let w = w0;
+      for (let i = 0; i < 50; i++) {
+        const api2004 = tryGet(w, "API_1484_11");
+        if (api2004) return api2004;
+        const p = tryGet(w, "parent");
+        if (!p || p === w) break;
+        w = p;
+      }
+    }
+    return null;
+  }
+
+  const api = find();
+  if (!api) return console.error("No SCORM 2004 API visible from this frame.");
+
+  function call(fn, ...args) {
+    try { return api[fn]?.(...args); }
+    catch (e) { console.error(fn, e); return null; }
+  }
+
+  // Set real SCORM 2004 fields (not suspend_data)
+  const r1 = call("SetValue", "cmi.completion_status", "completed");
+  const r2 = call("SetValue", "cmi.success_status", "passed"); // optional; change/remove if undesired
+  const r3 = call("Commit", "");
+
+  const e = call("GetLastError");
+  const es = call("GetErrorString", e);
+  const ed = call("GetDiagnostic", e);
+
+  console.log("Set completion_status:", r1);
+  console.log("Set success_status   :", r2);
+  console.log("Commit               :", r3);
+  console.log("Now completion_status=", call("GetValue", "cmi.completion_status"));
+  console.log("Now success_status   =", call("GetValue", "cmi.success_status"));
+  console.log("LastError =", e, es, ed);
+})();
+
