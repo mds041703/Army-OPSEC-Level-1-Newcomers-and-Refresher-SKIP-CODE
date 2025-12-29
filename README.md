@@ -1,21 +1,12 @@
-# Army-OPSEC-Level-1-Newcomers-and-Refresher-SKIP-CODE
-Army OPSEC Level 1 (Newcomers and Refresher) SKIP CODE
+**HOW TO USE**
+*(Works on Chrome — instructions may be updated later)*
 
-HOW TO USE (WILL UPDATE LATER, MAYBE) WORKS ON CHROME
+1. Open the class as normal.
+2. Wait till the **Play Video** screen shows.
+3. Locate the mostly white tab labeled **“Launcher.”**
+4. Right-click the page and select **Inspect**.
+5. Open the **Console** tab.
 
-1. Open class as normal
-
-2. Get to the play video screen.
-
-3. Find the other tab that is manily white, should be called "Luncher"
-
-4. Open "Inspect" by right clicking
-
-5. Go to console
-
-5b. You might need to allow pasting, do what it says
-
-6. PASTE CODE FROM "CODE" AND PRESS ENTER
-
-7. EXIT THE TRAINING , AND DO THE SURAVY
-
+   * If prompted, allow pasting as instructed.
+6. Paste the code from **“CODE”** and press **Enter**.
+7. Exit the training and complete the survey.
